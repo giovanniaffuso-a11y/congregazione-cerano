@@ -1118,11 +1118,13 @@ function autoMese(){
     oreLav+=dailyH;
   }
   let straord=0;
-  if(festGiorni.length>0){
-    const lavorato=confirm('📅 Nel mese ci sono '+festGiorni.length+' festività nei giorni: '+festGiorni.join(', ')+'.\n\nLa badante HA LAVORATO in quei giorni festivi?\n\nOK = SÌ → aggiungo le ore + straordinario festivo (+60%)\nAnnulla = NO → solo indennità di festività');
+  const nFestLav=festGiorni.length+festDomenica.length; // festività anche di domenica: la badante può averle lavorate
+  if(nFestLav>0){
+    const elenco=festGiorni.concat(festDomenica).sort((a,b)=>a-b).map(d=>d+(festDomenica.indexOf(d)>=0?' (domenica)':'')).join(', ');
+    const lavorato=confirm('📅 Nel mese ci sono '+nFestLav+' festività nei giorni: '+elenco+'.\n\nLa badante HA LAVORATO in quei giorni festivi?\n\nOK = SÌ → aggiungo le ore + straordinario festivo (+60%)\nAnnulla = NO → solo indennità di festività');
     if(lavorato){
-      oreLav+=festGiorni.length*dailyH;
-      straord=Math.round(festGiorni.length*dailyH*tar*0.6*100)/100;
+      oreLav+=nFestLav*dailyH;
+      straord=Math.round(nFestLav*dailyH*tar*0.6*100)/100;
     }
   }
   const fest=Math.round((festGiorni.length+festDomenica.length)*dailyH*tar*100)/100; // 1/6 dell'orario settimanale per ogni festività (anche di domenica)
