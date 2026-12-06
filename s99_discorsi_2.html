@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>S-99 — Titoli Discorsi Pubblici</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css">
+<style>
+  :root {
+    --bg: #f8f7f4;
+    --surface: #ffffff;
+    --border: #e2e0d8;
+    --border-strong: #c8c5bb;
+    --text: #1a1917;
+    --text-muted: #6b6860;
+    --text-hint: #9e9b93;
+    --accent: #2B5E30;
+    --accent-light: #E6F0E7;
+    --accent-text: #1A3D1E;
+    --danger: #A32D2D;
+    --danger-light: #FCEBEB;
+    --success: #3B6D11;
+    --success-light: #EAF3DE;
+    --warning-light: #FAEEDA;
+    --warning-text: #633806;
+    --radius: 8px;
+    --radius-lg: 12px;
+    font-family: 'Georgia', serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1c1b19;
+      --surface: #252420;
+      --border: #3a3830;
+      --border-strong: #4e4b40;
+      --text: #f0ede6;
+      --text-muted: #a09d95;
+      --text-hint: #6b6860;
+      --accent: #4A9957;
+      --accent-light: #0F2E12;
+      --accent-text: #9FD4A7;
+      --danger: #E24B4A;
+      --danger-light: #501313;
+      --success: #97C459;
+      --success-light: #173404;
+      --warning-light: #412402;
+      --warning-text: #FAC775;
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); min-height: 100vh; }
+
+  .header {
+    background: #2B5E30;
+    border-bottom: 1px solid #1A3D1E;
+    padding: 1.25rem 1.5rem;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .header-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .header-title h1 {
+    font-size: 1.4rem;
+    font-weight: 700;
+    font-family: 'Georgia', serif;
+    letter-spacing: 0.02em;
+    color: #fff;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.25);
+  }
+  .badge-s99 {
+    background: rgba(255,255,255,0.25);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 5px;
+    font-family: monospace;
+    letter-spacing: 0.06em;
+    border: 1px solid rgba(255,255,255,0.4);
+  }
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 14px;
+    border-radius: var(--radius);
+    font-size: 13px;
+    font-family: inherit;
+    cursor: pointer;
+    border: 1px solid rgba(255,255,255,0.4);
+    background: rgba(255,255,255,0.15);
+    color: #fff;
+    transition: background 0.15s, border-color 0.15s;
+    white-space: nowrap;
+  }
+  .btn:hover { background: rgba(255,255,255,0.25); }
+  .btn-primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+  .btn-primary:hover { opacity: 0.9; background: var(--accent); }
+  .btn-danger { color: var(--danger); border-color: var(--danger); }
+  .btn-danger:hover { background: var(--danger-light); }
+  .btn-sm { padding: 5px 10px; font-size: 12px; }
+  .btn-icon {
+    padding: 6px;
+    border: 1px solid transparent;
+    background: transparent;
+    border-radius: var(--radius);
+    cursor: pointer;
+    color: var(--text-muted);
+    font-size: 16px;
+    transition: all 0.15s;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .btn-icon:hover { background: var(--bg); color: var(--text); border-color: var(--border); }
+  .btn-icon.danger:hover { background: var(--danger-light); color: var(--danger); }
+
+  .search-bar {
+    margin-top: 12px;
+    position: relative;
+  }
+  .search-bar i {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: rgba(255,255,255,0.6);
+    font-size: 16px;
+  }
+  .search-bar input {
+    width: 100%;
+    padding: 9px 12px 9px 38px;
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: var(--radius);
+    background: rgba(255,255,255,0.15);
+    color: #fff;
+    font-size: 14px;
+    font-family: 'Georgia', serif;
+    outline: none;
+    transition: border-color 0.15s;
+  }
+  .search-bar input:focus { border-color: rgba(255,255,255,0.7); }
+  .search-bar input::placeholder { color: rgba(255,255,255,0.55); }
+
+  .stats-bar {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 10px 1.5rem;
+    background: #1A3D1E;
+    border-bottom: 1px solid #0f2412;
+    font-size: 12px;
+    color: #9FD4A7;
+    flex-wrap: wrap;
+  }
+  .stat-item { display: flex; align-items: center; gap: 5px; }
+  .stat-item strong { color: #fff; font-size: 13px; }
+
+  .content { padding: 1rem 1.5rem 4rem; max-width: 960px; margin: 0 auto; }
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-hint);
+    padding: 1.5rem 0 0.5rem;
+  }
+
+  .discourse-list { display: flex; flex-direction: column; gap: 4px; }
+
+  .discourse-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  .discourse-item:hover { border-color: var(--border-strong); }
+  .discourse-item.editing { border-color: var(--accent); }
+  .discourse-item.unavailable { opacity: 0.5; }
+
+  .num-badge {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #2B5E30;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    font-family: monospace;
+    border-radius: 6px;
+    padding: 5px 12px;
+    flex: 1;
+    min-width: 0;
+  }
+  .discourse-item.unavailable .num-badge {
+    background: var(--border);
+    color: var(--text-hint);
+  }
+
+  .title-area { flex: 1; min-width: 0; }
+  .title-text {
+    font-size: 14px;
+    color: #fff;
+    line-height: 1.4;
+    white-space: normal;
+    font-style: italic;
+    font-weight: 400;
+  }
+  .title-text.unavailable-label {
+    font-style: italic;
+    color: var(--text-hint);
+  }
+
+  .edit-fields {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex: 1;
+  }
+  .edit-num {
+    width: 56px;
+    padding: 5px 8px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--bg);
+    color: var(--text);
+    font-size: 13px;
+    font-family: monospace;
+    font-weight: 700;
+    text-align: center;
+    outline: none;
+  }
+  .edit-num:focus { border-color: var(--accent); }
+  .edit-title {
+    flex: 1;
+    padding: 5px 10px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--bg);
+    color: var(--text);
+    font-size: 14px;
+    font-family: 'Georgia', serif;
+    outline: none;
+  }
+  .edit-title:focus { border-color: var(--accent); }
+
+  .item-actions {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    flex-shrink: 0;
+  }
+
+  .no-results {
+    text-align: center;
+    padding: 3rem 1rem;
+    color: var(--text-muted);
+    font-size: 14px;
+  }
+
+  .add-form {
+    background: var(--success-light);
+    border: 1px solid var(--success);
+    border-radius: var(--radius-lg);
+    padding: 14px 16px;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+  }
+  .add-form label {
+    font-size: 13px;
+    color: var(--text-muted);
+    font-style: italic;
+  }
+  .add-form-fields {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex: 1;
+    flex-wrap: wrap;
+  }
+
+  .toast {
+    position: fixed;
+    bottom: 1.5rem;
+    left: 50%;
+    transform: translateX(-50%) translateY(4rem);
+    background: var(--text);
+    color: var(--bg);
+    padding: 10px 20px;
+    border-radius: 20px;
+    font-size: 13px;
+    z-index: 999;
+    transition: transform 0.25s ease;
+    pointer-events: none;
+    white-space: nowrap;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  .modal-bg {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.45);
+    z-index: 200;
+    align-items: center;
+    justify-content: center;
+  }
+  .modal-bg.open { display: flex; }
+  .modal {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.5rem;
+    max-width: 480px;
+    width: 90%;
+  }
+  .modal h2 { font-size: 1rem; margin-bottom: 0.75rem; }
+  .modal p { font-size: 14px; color: var(--text-muted); margin-bottom: 1.25rem; line-height: 1.6; }
+  .modal textarea {
+    width: 100%;
+    height: 120px;
+    padding: 10px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--bg);
+    color: var(--text);
+    font-size: 12px;
+    font-family: monospace;
+    resize: vertical;
+    outline: none;
+  }
+  .modal-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 1rem; }
+
+  .filter-tabs {
+    display: flex;
+    gap: 6px;
+    margin-top: 10px;
+    flex-wrap: wrap;
+  }
+  .filter-tab {
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    cursor: pointer;
+    border: 1px solid rgba(255,255,255,0.35);
+    background: transparent;
+    color: rgba(255,255,255,0.75);
+    font-family: inherit;
+    transition: all 0.15s;
+  }
+  .filter-tab.active {
+    background: #fff;
+    border-color: #fff;
+    color: #2B5E30;
+  }
+  .filter-tab:hover:not(.active) { border-color: rgba(255,255,255,0.7); color: #fff; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-top">
+    <div class="header-title">
+      <span class="badge-s99">S-99</span>
+      <h1>Titoli Discorsi Pubblici</h1>
+    </div>
+    <div class="header-actions">
+      <button class="btn btn-sm" id="btnAdd" onclick="toggleAddForm()">
+        <i class="ti ti-plus" aria-hidden="true"></i> Aggiungi
+      </button>
+      <button class="btn btn-sm" onclick="openImport()">
+        <i class="ti ti-upload" aria-hidden="true"></i> Importa
+      </button>
+      <button class="btn btn-sm" onclick="doExport()">
+        <i class="ti ti-download" aria-hidden="true"></i> Esporta
+      </button>
+      <button class="btn btn-sm btn-danger" onclick="confirmReset()">
+        <i class="ti ti-refresh" aria-hidden="true"></i> Ripristina
+      </button>
+    </div>
+  </div>
+  <div class="search-bar">
+    <i class="ti ti-search" aria-hidden="true"></i>
+    <input type="text" id="searchInput" placeholder="Cerca per numero o titolo…" oninput="renderList()">
+  </div>
+  <div class="filter-tabs">
+    <button class="filter-tab active" data-filter="all" onclick="setFilter('all', this)">Tutti</button>
+    <button class="filter-tab" data-filter="available" onclick="setFilter('available', this)">Disponibili</button>
+    <button class="filter-tab" data-filter="unavailable" onclick="setFilter('unavailable', this)">Non disponibili</button>
+  </div>
+</div>
+
+<div class="stats-bar" id="statsBar"></div>
+
+<div class="content">
+  <div id="addForm" style="display:none;"></div>
+  <div id="listContainer"></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<div class="modal-bg" id="importModal">
+  <div class="modal">
+    <h2><i class="ti ti-upload" aria-hidden="true"></i> Importa discorsi</h2>
+    <p>Incolla qui il JSON esportato in precedenza. Attenzione: sostituirà completamente l'elenco attuale.</p>
+    <textarea id="importText" placeholder='[{"num":1,"title":"Titolo…"},…]'></textarea>
+    <div class="modal-actions">
+      <button class="btn" onclick="closeImport()">Annulla</button>
+      <button class="btn btn-primary" onclick="doImport()">Importa</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="resetModal">
+  <div class="modal">
+    <h2><i class="ti ti-alert-triangle" aria-hidden="true"></i> Ripristina dati originali</h2>
+    <p>Questa operazione cancellerà tutte le modifiche e ripristinerà l'elenco originale S-99. Sei sicuro?</p>
+    <div class="modal-actions">
+      <button class="btn" onclick="document.getElementById('resetModal').classList.remove('open')">Annulla</button>
+      <button class="btn btn-danger" onclick="doReset()">Sì, ripristina</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const STORAGE_KEY = 's99_discorsi_v1';
+let currentFilter = 'all';
+let editingId = null;
+
+const DEFAULT_DATA = [
+  {num:1,title:"Conoscete bene Dio?"},{num:2,title:"Sopravvivrete agli ultimi giorni?"},{num:3,title:"Avanziamo insieme all'unita organizzazione di Geova"},{num:4,title:"Prove dell'esistenza di Dio nel mondo intorno a noi"},{num:5,title:"Vero aiuto per la famiglia"},{num:6,title:"Impariamo dal diluvio dei giorni di Noè"},{num:7,title:"Imitiamo \"il Padre delle tenere misericordie\""},{num:8,title:"Viviamo non per noi stessi, ma per fare la volontà di Dio"},{num:9,title:"Ascoltiamo la Parola di Dio e mettiamola in pratica"},{num:10,title:"Siate onesti in tutto ciò che dite e fate"},
+  {num:11,title:"\"Non fate parte del mondo\", a imitazione di Cristo"},{num:12,title:"Il modo in cui considerate l'autorità è importante agli occhi di Dio"},{num:13,title:"Adottiamo il punto di vista di Dio sul sesso e sul matrimonio"},{num:14,title:"Un popolo puro onora Geova"},{num:15,title:"Fate del bene a tutti"},{num:16,title:"Continuate ad accrescere la vostra relazione con Dio"},{num:17,title:"Diamo gloria a Dio con tutto ciò che abbiamo"},{num:18,title:"Fate di Geova la vostra fortezza"},{num:19,title:"Possiamo conoscere il nostro futuro?"},{num:20,title:"È vicino il tempo in cui il Regno di Dio governerà la terra?"},
+  {num:21,title:"Apprezzate il posto che avete nella disposizione del Regno"},{num:22,title:"Vi state avvalendo dei doni spirituali di Geova?"},{num:23,title:"La vita ha veramente uno scopo"},{num:24,title:"Avete trovato la \"perla di grande valore\"?"},{num:25,title:"Resistiamo allo spirito del mondo!"},{num:26,title:"Sei importante per Dio?"},{num:27,title:"Un buon inizio per il matrimonio"},{num:28,title:"Rispetto e amore nel matrimonio"},{num:29,title:"Essere genitori: responsabilità e ricompense"},{num:30,title:"Come migliorare la comunicazione in famiglia"},
+  {num:31,title:"Siete consapevoli del vostro bisogno spirituale?"},{num:32,title:"Come far fronte alle preoccupazioni della vita"},{num:33,title:"Ci sarà mai vera giustizia?"},{num:34,title:"Riceverete il \"segno\" per essere salvati?"},{num:35,title:"Vivremo mai per sempre?"},{num:36,title:"È tutta qui la vita?"},{num:37,title:"Le vie di Dio sono davvero di beneficio?"},{num:38,title:"Come potete sopravvivere alla fine del mondo?"},{num:39,title:"Gesù Cristo vince il mondo. Come? E quando?"},{num:40,title:"Cosa accadrà nel prossimo futuro?"},
+  {num:41,title:"\"State fermi e vedete la salvezza di Geova\""},{num:42,title:"L'amore può sconfiggere l'odio?"},{num:43,title:"Quello che Dio richiede è sempre per il nostro bene"},{num:44,title:"Come possono esserci utili gli insegnamenti di Gesù?"},{num:45,title:"Seguiamo la strada che porta alla vita"},{num:46,title:"Manteniamo forte la nostra fiducia fino alla fine"},{num:47,title:null},{num:48,title:"Rimaniamo leali a Dio quando siamo messi alla prova"},{num:49,title:"Vivremo mai su una terra purificata?"},{num:50,title:"Come prendere decisioni sagge"},
+  {num:51,title:"La verità sta trasformando la vostra vita?"},{num:52,title:"Chi è il vostro Dio?"},{num:53,title:"Il nostro modo di pensare è in armonia con quello di Dio?"},{num:54,title:"Edifichiamo la nostra fede in Dio e nelle sue promesse"},{num:55,title:"Come possiamo farci un buon nome presso Dio?"},{num:56,title:"Di quale leader potete fidarvi?"},{num:57,title:"Ti schiererai a favore della vera adorazione?"},{num:58,title:"Chi sono i veri seguaci di Cristo?"},{num:59,title:null},{num:60,title:"Qual è lo scopo della vita?"},
+  {num:61,title:"Di quali promesse vi fidate?"},{num:62,title:"Come si può avere una speranza certa?"},{num:63,title:"Avete lo spirito di evangelizzazione?"},{num:64,title:"Amanti dei piaceri o amanti di Dio?"},{num:65,title:"Pacifici in un mondo pieno di rabbia"},{num:66,title:"Parteciperai alla mietitura?"},{num:67,title:"Meditiamo sulla Parola di Geova e sulle sue opere creative"},{num:68,title:"'Continuate a perdonarvi gli uni gli altri senza riserve'"},{num:69,title:"Perché mostrare amore altruistico?"},{num:70,title:"Perché Dio merita la nostra fiducia?"},
+  {num:71,title:"\"Restiamo svegli\": perché e come?"},{num:72,title:"L'amore contraddistingue la vera congregazione cristiana"},{num:73,title:"Come possiamo avere \"un cuore saggio\"?"},{num:74,title:"Gli occhi di Geova sono su di noi"},{num:75,title:"Sosteniamo la sovranità di Geova con il nostro modo di vivere"},{num:76,title:"I princìpi biblici possono aiutarci ad affrontare i problemi di oggi?"},{num:77,title:"\"Siate sempre ospitali\""},{num:78,title:"Serviamo Geova con cuore gioioso!"},{num:79,title:"Di chi volete essere amici?"},{num:80,title:"Riponete le vostre speranze nella scienza o nella Bibbia?"},
+  {num:81,title:"Chi è qualificato per fare discepoli?"},{num:82,title:null},{num:83,title:"I cristiani devono ubbidire ai Dieci Comandamenti?"},{num:84,title:"Sfuggirete al destino di questo mondo?"},{num:85,title:"Una buona notizia in un mondo violento"},{num:86,title:"Preghiere che Dio ascolta"},{num:87,title:"Che relazione avete con Dio?"},{num:88,title:"Perché seguire le norme della Bibbia?"},{num:89,title:"Venite, voi che avete sete di verità!"},{num:90,title:"Sforzatevi di afferrare la vera vita!"},
+  {num:91,title:"La presenza del Messia e il suo dominio"},{num:92,title:"Il ruolo della religione negli affari mondiali"},{num:93,title:"Un mondo senza calamità naturali: quando?"},{num:94,title:"La vera religione soddisfa i bisogni della società umana"},{num:95,title:"Non facciamoci ingannare dallo spiritismo!"},{num:96,title:"Quale sarà il futuro della religione?"},{num:97,title:"Irriprovevoli in mezzo a una generazione perversa"},{num:98,title:"\"La scena di questo mondo cambia\""},{num:99,title:"Perché possiamo avere fiducia nella Bibbia"},{num:100,title:"Come stringere forti amicizie"},
+  {num:101,title:"Geova, il \"grande Creatore\""},{num:102,title:"Prestiamo attenzione alle \"parole profetiche\""},{num:103,title:"Come possiamo provare vera gioia?"},{num:104,title:"Genitori, state costruendo con materiali resistenti al fuoco?"},{num:105,title:"Conforto in tutte le nostre tribolazioni"},{num:106,title:"Chi rovina la terra incorre nel giudizio di Dio"},{num:107,title:"I vantaggi di una coscienza ben addestrata"},{num:108,title:"Possiamo affrontare il futuro con fiducia!"},{num:109,title:"Il Regno di Dio è vicino"},{num:110,title:"Nella famiglia felice Dio ha il primo posto"},
+  {num:111,title:"Vera guarigione per l'umanità: in che modo?"},{num:112,title:null},{num:113,title:"Ragazzi, come potete avere successo e felicità?"},{num:114,title:"Apprezziamo le meraviglie della creazione di Dio"},{num:115,title:"Proteggiamoci dalle insidie di Satana"},{num:116,title:"Siate saggi nella scelta delle amicizie"},{num:117,title:"Come vincere il male col bene"},{num:118,title:"Guardiamo i giovani dal punto di vista di Geova"},{num:119,title:"Benefìci che hanno i cristiani essendo separati dal mondo"},{num:120,title:"Perché sottomettersi ora al dominio di Dio"},
+  {num:121,title:"Una famiglia mondiale sopravvive a una catastrofe"},{num:122,title:"La fine di tutte le guerre: come?"},{num:123,title:"Perché i veri cristiani devono essere diversi?"},{num:124,title:"Motivi per avere fiducia che Dio è l'Autore della Bibbia"},{num:125,title:"Perché l'umanità ha bisogno di un riscatto"},{num:126,title:"Chi può essere salvato?"},{num:127,title:"Cosa accade quando si muore?"},{num:128,title:"L'inferno è davvero un luogo di tormento infuocato?"},{num:129,title:"La Trinità è una dottrina basata sulla Bibbia?"},{num:130,title:"Chi risanerà il nostro pianeta?"},
+  {num:131,title:null},{num:132,title:"La risurrezione: vittoria sulla morte!"},{num:133,title:"L'origine dell'uomo: ha importanza ciò in cui credete?"},{num:134,title:"I cristiani dovrebbero osservare il Sabato?"},{num:135,title:"La santità della vita e del sangue"},{num:136,title:"Dio approva l'uso delle immagini nell'adorazione?"},{num:137,title:"I miracoli narrati nella Bibbia sono accaduti veramente?"},{num:138,title:"Viviamo con sanità di mente in un mondo depravato"},{num:139,title:"La sapienza divina in un mondo scientifico"},{num:140,title:"Chi è veramente Gesù Cristo?"},
+  {num:141,title:"Fino a quando la creazione umana continuerà a gemere?"},{num:142,title:"Perché rifugiarsi in Geova"},{num:143,title:"Confidiamo nell'Iddio di ogni conforto"},{num:144,title:"Una congregazione leale sotto la guida di Cristo"},{num:145,title:"Chi è simile a Geova nostro Dio?"},{num:146,title:"Valetevi dell'istruzione per lodare Geova"},{num:147,title:"Confidiamo nel potere che Geova ha di salvare le persone"},{num:148,title:"Condividete il punto di vista di Dio sulla vita?"},{num:149,title:"State camminando con Dio?"},{num:150,title:"Questo mondo è condannato alla rovina?"},
+  {num:151,title:"Geova è \"una sicura altezza\" per il suo popolo"},{num:152,title:"Il vero Armaghedon: Perché? Quando?"},{num:153,title:"Teniamo bene a mente il \"tremendo giorno\"!"},{num:154,title:"Il dominio umano: pesato sulla bilancia"},{num:155,title:"È arrivata l'ora del giudizio di Babilonia?"},{num:156,title:"Il giorno del giudizio: un tempo di timore o di speranza?"},{num:157,title:"Modi in cui i veri cristiani adornano l'insegnamento divino"},{num:158,title:"Siate coraggiosi e confidate in Geova"},{num:159,title:"Sicurezza in un mondo pericoloso"},{num:160,title:"Salvaguardate la vostra identità cristiana!"},
+  {num:161,title:"Perché Gesù dovette soffrire e morire?"},{num:162,title:"Liberazione da un mondo di tenebre"},{num:163,title:"Perché temere il vero Dio?"},{num:164,title:"Dio ha ancora il controllo della situazione?"},{num:165,title:"Quali valori considerate preziosi?"},{num:166,title:"La vera fede: cos'è? Come possiamo manifestarla?"},{num:167,title:"Agite con saggezza in un mondo insensato"},{num:168,title:"Possiamo sentirci al sicuro in un mondo travagliato!"},{num:169,title:"Perché farsi guidare dalla Bibbia?"},{num:170,title:"Chi è idoneo per governare l'umanità?"},
+  {num:171,title:"Possiamo vivere in pace ora e per sempre!"},{num:172,title:"Che reputazione avete agli occhi di Dio?"},{num:173,title:"Dio approva tutte le religioni?"},{num:174,title:"Chi sarà idoneo per entrare nel nuovo mondo di Dio?"},{num:175,title:"Cosa indica che la Bibbia è degna di fiducia?"},{num:176,title:"Vera pace e sicurezza: Quando?"},{num:177,title:"Dove si può trovare aiuto nei momenti difficili?"},{num:178,title:"Camminiamo nella via dell'integrità"},{num:179,title:"Rigettate le fantasie del mondo, perseguite le realtà del Regno"},{num:180,title:"Perché la speranza della risurrezione dovrebbe essere reale per voi"},
+  {num:181,title:"È più tardi di quanto pensiate?"},{num:182,title:"Ciò che il Regno di Dio sta facendo per noi ora"},{num:183,title:"Distogliamo lo sguardo dalle cose inutili"},{num:184,title:"La morte è la fine di tutto?"},{num:185,title:"La verità influisce su di voi?"},{num:186,title:"Unitevi al felice popolo di Dio"},{num:187,title:"Perché mai un Dio di amore permetterebbe il male?"},{num:188,title:"La vostra fiducia è in Geova?"},{num:189,title:"Camminare con Dio reca benedizioni ora e per sempre"},{num:190,title:"Una famiglia felice: la promessa diventa realtà"},
+  {num:191,title:"Come l'amore e la fede vincono il mondo"},{num:192,title:"Siete sulla strada che porta alla vita eterna?"},{num:193,title:"Sopravviviamo agli sconvolgimenti mondiali"},{num:194,title:"La sapienza che viene da Dio ci è utile: in che modo?"}
+];
+
+// Aggiornamento 10/26: titoli nuovi dei discorsi 57, 122, 123, 130.
+// Viene applicato una sola volta anche ai dati già salvati, senza toccare le altre modifiche.
+const AGG_1026 = {
+  57: "Ti schiererai a favore della vera adorazione?",
+  122: "La fine di tutte le guerre: come?",
+  123: "Perché i veri cristiani devono essere diversi?",
+  130: "Chi risanerà il nostro pianeta?"
+};
+const AGG_1026_KEY = STORAGE_KEY + '_agg1026';
+
+function loadData() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const d = JSON.parse(raw);
+      if (!localStorage.getItem(AGG_1026_KEY)) {
+        Object.keys(AGG_1026).forEach(k => {
+          const n = parseInt(k);
+          const it = d.find(x => x.num === n);
+          if (it) it.title = AGG_1026[k]; else d.push({num: n, title: AGG_1026[k]});
+        });
+        d.sort((a, b) => a.num - b.num);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(d));
+        localStorage.setItem(AGG_1026_KEY, '1');
+      }
+      return d;
+    }
+  } catch(e) {}
+  return JSON.parse(JSON.stringify(DEFAULT_DATA));
+}
+
+function saveData(data) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+}
+
+function setFilter(f, el) {
+  currentFilter = f;
+  document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  renderList();
+}
+
+function renderList() {
+  const data = loadData();
+  const q = document.getElementById('searchInput').value.toLowerCase().trim();
+
+  let filtered = data.filter(d => {
+    const matchFilter = currentFilter === 'all' ||
+      (currentFilter === 'available' && d.title !== null) ||
+      (currentFilter === 'unavailable' && d.title === null);
+    if (!matchFilter) return false;
+    if (!q) return true;
+    const numStr = String(d.num);
+    const titleStr = (d.title || '').toLowerCase();
+    return numStr.includes(q) || titleStr.includes(q);
+  });
+
+  const available = data.filter(d => d.title !== null).length;
+  const unavailable = data.filter(d => d.title === null).length;
+  document.getElementById('statsBar').innerHTML =
+    '<div class="stat-item"><strong>' + data.length + '</strong> totale</div>' +
+    '<div class="stat-item"><strong>' + available + '</strong> disponibili</div>' +
+    '<div class="stat-item" style="color:var(--text-hint)"><strong>' + unavailable + '</strong> non disponibili</div>' +
+    (q ? '<div class="stat-item" style="color:var(--accent)"><strong>' + filtered.length + '</strong> risultati</div>' : '');
+
+  const container = document.getElementById('listContainer');
+  if (filtered.length === 0) {
+    container.innerHTML = '<div class="no-results"><i class="ti ti-search-off" style="font-size:32px;display:block;margin-bottom:8px;color:var(--text-hint)"></i>Nessun risultato trovato.</div>';
+    return;
+  }
+
+  let html = '<div class="discourse-list">';
+  filtered.forEach(d => {
+    const isUnavailable = d.title === null;
+    const isEditing = editingId === d.num;
+    html += '<div class="discourse-item' + (isUnavailable ? ' unavailable' : '') + (isEditing ? ' editing' : '') + '" id="item-' + d.num + '">';
+    if (isEditing) {
+      html += '<div class="edit-fields">';
+      html += '<input class="edit-num" type="number" id="editNum" value="' + d.num + '" min="1" max="999">';
+      html += '<input class="edit-title" type="text" id="editTitle" value="' + (d.title || '') + '" placeholder="Titolo (lascia vuoto per Non disponibile)">';
+      html += '</div>';
+      html += '<div class="item-actions">';
+      html += '<button class="btn-icon" onclick="saveEdit(' + d.num + ')" title="Salva" style="color:var(--success)"><i class="ti ti-check"></i></button>';
+      html += '<button class="btn-icon" onclick="cancelEdit()" title="Annulla"><i class="ti ti-x"></i></button>';
+      html += '</div>';
+    } else {
+      html += '<div class="num-badge"><span style="min-width:28px;text-align:center;border-right:1px solid rgba(255,255,255,0.3);padding-right:10px;margin-right:2px;">' + d.num + '</span><span class="title-text' + (isUnavailable ? ' unavailable-label' : '') + '">' + (isUnavailable ? 'Non disponibile' : escHtml(d.title)) + '</span></div>';
+      html += '<div class="item-actions">';
+      html += '<button class="btn-icon" onclick="startEdit(' + d.num + ')" title="Modifica"><i class="ti ti-edit"></i></button>';
+      html += '<button class="btn-icon danger" onclick="deleteItem(' + d.num + ')" title="Elimina"><i class="ti ti-trash"></i></button>';
+      html += '</div>';
+    }
+    html += '</div>';
+  });
+  html += '</div>';
+  container.innerHTML = html;
+
+  if (editingId !== null) {
+    const el = document.getElementById('editTitle');
+    if (el) { el.focus(); el.select(); }
+  }
+}
+
+function escHtml(str) {
+  if (!str) return '';
+  return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function startEdit(num) {
+  editingId = num;
+  renderList();
+}
+
+function cancelEdit() {
+  editingId = null;
+  renderList();
+}
+
+function saveEdit(oldNum) {
+  const newNum = parseInt(document.getElementById('editNum').value);
+  const newTitle = document.getElementById('editTitle').value.trim();
+  if (!newNum || newNum < 1) { showToast('Numero non valido'); return; }
+  const data = loadData();
+  const idx = data.findIndex(d => d.num === oldNum);
+  if (idx === -1) return;
+  if (newNum !== oldNum && data.some(d => d.num === newNum)) {
+    showToast('Il numero ' + newNum + ' esiste già');
+    return;
+  }
+  data[idx].num = newNum;
+  data[idx].title = newTitle || null;
+  data.sort((a,b) => a.num - b.num);
+  saveData(data);
+  editingId = null;
+  renderList();
+  showToast('Salvato ✓');
+}
+
+function deleteItem(num) {
+  if (!confirm('Eliminare il discorso n. ' + num + '?')) return;
+  const data = loadData().filter(d => d.num !== num);
+  saveData(data);
+  editingId = null;
+  renderList();
+  showToast('Discorso eliminato');
+}
+
+function toggleAddForm() {
+  const div = document.getElementById('addForm');
+  if (div.style.display === 'none') {
+    div.style.display = 'block';
+    const data = loadData();
+    const maxNum = data.reduce((m,d) => Math.max(m,d.num), 0);
+    div.innerHTML = '<div class="add-form">' +
+      '<i class="ti ti-plus" style="color:var(--success);font-size:18px" aria-hidden="true"></i>' +
+      '<div class="add-form-fields">' +
+      '<input class="edit-num" type="number" id="newNum" placeholder="N°" value="' + (maxNum+1) + '" min="1" style="width:64px">' +
+      '<input class="edit-title" type="text" id="newTitle" placeholder="Titolo del discorso…" style="min-width:200px">' +
+      '</div>' +
+      '<button class="btn btn-primary btn-sm" onclick="addItem()"><i class="ti ti-plus" aria-hidden="true"></i> Aggiungi</button>' +
+      '<button class="btn btn-sm" onclick="toggleAddForm()">Annulla</button>' +
+      '</div>';
+    document.getElementById('newTitle').focus();
+  } else {
+    div.style.display = 'none';
+    div.innerHTML = '';
+  }
+}
+
+function addItem() {
+  const num = parseInt(document.getElementById('newNum').value);
+  const title = document.getElementById('newTitle').value.trim();
+  if (!num || num < 1) { showToast('Inserisci un numero valido'); return; }
+  const data = loadData();
+  if (data.some(d => d.num === num)) { showToast('Il numero ' + num + ' esiste già'); return; }
+  data.push({ num, title: title || null });
+  data.sort((a,b) => a.num - b.num);
+  saveData(data);
+  toggleAddForm();
+  renderList();
+  showToast('Discorso n. ' + num + ' aggiunto ✓');
+}
+
+function doExport() {
+  const data = loadData();
+  const json = JSON.stringify(data, null, 2);
+  const blob = new Blob([json], {type: 'application/json'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 's99_discorsi_' + new Date().toISOString().slice(0,10) + '.json';
+  a.click();
+  URL.revokeObjectURL(url);
+  showToast('Esportato ✓');
+}
+
+function openImport() {
+  document.getElementById('importText').value = '';
+  document.getElementById('importModal').classList.add('open');
+}
+function closeImport() {
+  document.getElementById('importModal').classList.remove('open');
+}
+function doImport() {
+  try {
+    const data = JSON.parse(document.getElementById('importText').value);
+    if (!Array.isArray(data)) throw new Error('Formato non valido');
+    saveData(data);
+    closeImport();
+    renderList();
+    showToast('Importato ✓ (' + data.length + ' discorsi)');
+  } catch(e) {
+    showToast('Errore: JSON non valido');
+  }
+}
+
+function confirmReset() {
+  document.getElementById('resetModal').classList.add('open');
+}
+function doReset() {
+  saveData(JSON.parse(JSON.stringify(DEFAULT_DATA)));
+  document.getElementById('resetModal').classList.remove('open');
+  editingId = null;
+  renderList();
+  showToast('Dati ripristinati ✓');
+}
+
+let toastTimer;
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { cancelEdit(); closeImport(); document.getElementById('resetModal').classList.remove('open'); }
+  if (e.key === 'Enter' && editingId !== null) {
+    const el = document.getElementById('editTitle');
+    if (el && document.activeElement === el) saveEdit(editingId);
+  }
+});
+
+if (!localStorage.getItem(STORAGE_KEY)) {
+  saveData(JSON.parse(JSON.stringify(DEFAULT_DATA)));
+  localStorage.setItem(AGG_1026_KEY, '1');
+}
+renderList();
+</script>
+</body>
+</html>
