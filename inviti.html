@@ -120,7 +120,7 @@
     <div class="card">
       <h2 id="cal-formTitolo">Programma oratore</h2>
       <div class="row">
-        <div class="field"><label>Data</label><input type="date" id="cData"></div>
+        <div class="field"><label>Data</label><input type="date" id="cData" onchange="cDataPick()"></div>
         <div class="field"><label>Orario</label><input type="time" id="cOra" value="20:00"></div>
       </div>
       <div class="field">
@@ -174,7 +174,7 @@
       </div>
       <div class="field"><label>Data (calendario)</label><input type="date" id="rData" onchange="rDataPick()"></div>
       <div class="row">
-        <div class="field"><label>Orario</label><input type="time" id="rOra" value="20:00" onchange="rAgg()"></div>
+        <div class="field"><label>Orario</label><input type="time" id="rOra" value="20:00" onchange="rOraMod=true;rAgg()"></div>
         <div class="field"><label>Cantico (facolt.)</label><input type="text" id="rCant" placeholder="Es. 2" inputmode="numeric" oninput="rAgg()"></div>
       </div>
       <div class="row">
@@ -372,7 +372,7 @@ var oratori = [];
 var cal = [];
 var mioNum = '';
 var oEditId=null, calEditId=null;
-var rGiorno="Sabato", rMsgMod=false;
+var rGiorno="Sabato", rMsgMod=false, rOraMod=false;
 
 /* ======= PERSISTENZA ======= */
 // Versione elenco oratori: cambiala quando aggiorni gli oratori -> l'app rigenera l'elenco dai default
@@ -406,6 +406,15 @@ function carica(){
       if(d && d>=oggi && o && o.cg && c.cg!==o.cg){ c.cg=o.cg; cambiato=true; }
     });
     if(cambiato) salva();
+  }catch(e){}
+  // Domeniche dal 3 gennaio 2027: l'adunanza è alle 10.00 (correggo gli inviti già salvati con le 20.00)
+  try{
+    var mod=false;
+    cal.forEach(function(c){
+      var d=dObj(c.data);
+      if(pranzoOk(d) && c.ora==='20:00'){ c.ora='10:00'; mod=true; }
+    });
+    if(mod) salva();
   }catch(e){}
 }
 function salva(){ try{ localStorage.setItem(CHIAVE, JSON.stringify({oratori:oratori,oratoriVersion:ORATORI_DB_VERSION,cal:cal,mioNum:mioNum})); }catch(e){} }
@@ -571,13 +580,19 @@ function msgTesto(nome, quando, ora, sch, cant, pranzo){
   if(cant) s+=' e il cantico n '+cant+'. Mandami per favore appena puoi le immagini se ne hai. ';
   else s+='. Mandami per favore appena puoi il cantico e le immagini se ne hai. ';
   s+='Fammi sapere se ti fermi tutta l\'adunanza. ';
-  if(pranzo) s+='Ci farebbe piacere averti anche a pranzo da una famiglia della congregazione: se ti va, dimmelo così li avviso. ';
+  if(pranzo) s+='Se lo desideri, sarai ospite a pranzo da una famiglia della congregazione. Dimmi se ti fa piacere, quanti siete e se avete qualche intolleranza alimentare, così avviso la famiglia. ';
   s+='A presto.';
   return s;
 }
-// Invito a pranzo: solo la domenica, a partire da gennaio 2027
-var PRANZO_DAL=new Date(2027,0,1);
+// Dal 3 gennaio 2027 l'adunanza è la domenica alle 10.00, con invito a pranzo
+var PRANZO_DAL=new Date(2027,0,3);
 function pranzoOk(d){ return !!(d && !isNaN(d) && d.getDay()===0 && d.getTime()>=PRANZO_DAL.getTime()); }
+function oraDefault(d){ return pranzoOk(d) ? '10:00' : '20:00'; }
+function prossimaDomenica(){ var d=new Date(); d.setHours(0,0,0,0); d.setDate(d.getDate()+((7-d.getDay())%7)); return d; }
+function cDataPick(){
+  var d=dObj(document.getElementById('cData').value);
+  if(d && !isNaN(d)) document.getElementById('cOra').value=oraDefault(d);
+}
 function msgDa(nome, data, ora, sch, cant){
   var d=dObj(data);
   var quando=(d&&!isNaN(d)) ? (GIORNI[d.getDay()]+' '+d.getDate()+' '+MESI[d.getMonth()]) : '';
@@ -626,7 +641,7 @@ function rSetGiorno(g){
   rGiorno=g;
   document.getElementById('rgSab').classList.toggle('on', g==='Sabato');
   document.getElementById('rgDom').classList.toggle('on', g==='Domenica');
-  rAgg();
+  rOraAuto(); rAgg();
 }
 function rDataPick(){
   var d=dObj(document.getElementById('rData').value);
@@ -635,7 +650,7 @@ function rDataPick(){
     document.getElementById('rgSab').classList.toggle('on', rGiorno==='Sabato');
     document.getElementById('rgDom').classList.toggle('on', rGiorno==='Domenica');
   }
-  rAgg();
+  rOraAuto(); rAgg();
 }
 function rQuando(){
   var d=dObj(document.getElementById('rData').value);
@@ -650,9 +665,15 @@ function rComponi(){
   var dom=dObj(document.getElementById('rData').value);
   if(!dom || isNaN(dom)){
     dom=null;
-    if(rGiorno==='Domenica'){ dom=new Date(); dom.setHours(0,0,0,0); dom.setDate(dom.getDate()+((7-dom.getDay())%7)); }
+    if(rGiorno==='Domenica') dom=prossimaDomenica();
   }
   return msgTesto(nome, rQuando(), ora, sch, cant, pranzoOk(dom));
+}
+function rOraAuto(){
+  if(rOraMod) return;
+  var d=dObj(document.getElementById('rData').value);
+  if(!d || isNaN(d)) d=(rGiorno==='Domenica') ? prossimaDomenica() : null;
+  document.getElementById('rOra').value=oraDefault(d);
 }
 function rAgg(){ if(!rMsgMod) document.getElementById('rTxt').value=rComponi(); }
 function rRigenera(){ rMsgMod=false; document.getElementById('rTxt').value=rComponi(); toast('Testo rigenerato'); }
