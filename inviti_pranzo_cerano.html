@@ -243,6 +243,129 @@ const OSPITANTI_INIZIALI=[
  ["Aurora Gozzi","3470765316","aurora.gozzi@hotmail.it",[["2025-09-07","Bellan Daniele"]]]
 ];
 
+/* Oratori in visita (Lombardia 4, elenco aggiornato al 07/11/2026), esclusi gli anziani di Cerano */
+const ORATORI_2027=[
+ ["Conti Giacomo", "Arconate", "3356814563"],
+ ["Deponti Angelo", "Arconate", "3498901603"],
+ ["Muscia Dario", "Arconate", "3493514562"],
+ ["Paganini Michele", "Arconate", "3516782266"],
+ ["Pusceddu Christian", "Arconate", "3486606273"],
+ ["Savazzi Ruben", "Arconate", "3348880978"],
+ ["Scimeca Samuele", "Arconate", "3382053547"],
+ ["Costato Stefano", "Bareggio", "3345755223"],
+ ["D'Elia Vito", "Bareggio", "3393353178"],
+ ["Di Mauro Mario", "Bareggio", "3334273726"],
+ ["Murante Aldo", "Bareggio", "3474149076"],
+ ["Pappalardo Carmelo", "Bareggio", "3466550543"],
+ ["Ammendola Pietro", "Castano Primo Stazione", "3498942153"],
+ ["Buggea Emanuele", "Castano Primo Stazione", "3487774537"],
+ ["Cozzi Mario", "Castano Primo Stazione", "3392904024"],
+ ["Di Bella Gabriele", "Castano Primo Stazione", "3459744436"],
+ ["Dolce Michele", "Castano Primo Stazione", "3351424844"],
+ ["Ferrara Marco", "Castano Primo Stazione", "3934366766"],
+ ["Silvestri Samuele", "Castano Primo Stazione", "3477728202"],
+ ["Zangirolami Alessandro", "Castano Primo Stazione", "3403235663"],
+ ["Barbuto Alessio", "Corbetta Stadio", "3495403040"],
+ ["Busacca Giuseppe", "Corbetta Stadio", "3284280083"],
+ ["Giunta Aurelio", "Corbetta Stadio", "3403658803"],
+ ["Napoli Riccardo", "Corbetta Stadio", "3494235562"],
+ ["Pagnozzi Gerardo", "Corbetta Stadio", "3497387277"],
+ ["Santoro Raffaele", "Corbetta Stadio", "3319082157"],
+ ["Vatalaro Emanuele", "Corbetta Stadio", "3386221851"],
+ ["Ciminelli Umberto", "Cornaredo", "3477658244"],
+ ["De Alteriis Tommaso", "Cornaredo", "3926035880"],
+ ["Diluzio Simone", "Cornaredo", "3493166107"],
+ ["Farinelli Marco", "Cornaredo", "3938696985"],
+ ["Murante Lorenzo", "Cornaredo", "3406207817"],
+ ["Trovato Antonio", "Cornaredo", "3294205835"],
+ ["Trovato Mario", "Cornaredo", "3356417114"],
+ ["Vatalaro Domenico", "Cornaredo", "3405317702"],
+ ["Girardi Michele", "Cuggiono", "3407007216"],
+ ["Iambrovich Federico", "Cuggiono", "3451710445"],
+ ["Piacenti Yuri", "Cuggiono", "3772306378"],
+ ["Scremin Alex", "Cuggiono", "3479190151"],
+ ["Vezzoli Sergio", "Cuggiono", "3406001763"],
+ ["Cocciolo Claudio", "Galliate", "3403606204"],
+ ["Menegazzo Stefano", "Galliate", "3386999176"],
+ ["Strafezza Antonio", "Galliate", "3296944627"],
+ ["Bellavista Gionatan", "Magenta Naviglio", "3421698331"],
+ ["Giannino Gioele", "Magenta Naviglio", "3665218208"],
+ ["Mancarella Simone", "Magenta Naviglio", "3406673923"],
+ ["Neri Andrea", "Magenta Naviglio", "389536208"],
+ ["Nocito Valter", "Magenta Naviglio", "3403758126"],
+ ["Pinna Giuseppe", "Magenta Naviglio", "3334463176"],
+ ["Semeraro Giovanni", "Magenta Naviglio", "3386192934"],
+ ["Sinatra Matteo", "Magenta Naviglio", "3338896106"],
+ ["Zangirolami Paolo", "Magenta Naviglio", "3407156290"],
+ ["Cancelli Jacopo", "Mortara Belvedere", "3714204155"],
+ ["Delrossi Luigi", "Mortara Belvedere", "3486038435"],
+ ["Guidace Marco", "Mortara Belvedere", "3282875985"],
+ ["Sarnacchiaro Michele", "Mortara Belvedere", "3921499446"],
+ ["Zaretti Roberto", "Mortara Belvedere", "3333031944"],
+ ["Coldesina Carlo", "Mortara Stadio", "3383212355"],
+ ["Colli Leonardo", "Mortara Stadio", "3394391851"],
+ ["Fattori Zini Alessandro", "Mortara Stadio", "3488992682"],
+ ["Innocenzi Fabrizio", "Mortara Stadio", "3490836901"],
+ ["Lapenna Davide", "Mortara Stadio", "3476855042"],
+ ["Montagna Augusto", "Mortara Stadio", "3336972214"],
+ ["Rasera Claudio", "Mortara Stadio", "3280029699"],
+ ["Bovolenta Gianluca", "Mortara Stazione", "3280727820"],
+ ["Campisi Giorgio", "Mortara Stazione", "3922426420"],
+ ["Fargione Luca", "Mortara Stazione", "3398262703"],
+ ["Guidace Mattia", "Mortara Stazione", "3270717253"],
+ ["Negrini Andrea", "Mortara Stazione", "3332101383"],
+ ["Bellan Daniele", "Trecate", "3478169498"],
+ ["Brunetti Angelo", "Trecate", "3477849397"],
+ ["Correale Davide", "Trecate", "3206471437"],
+ ["Gozzi Daniele", "Trecate", "3486298323"],
+ ["Laomedonte Roberto", "Trecate", "3393999885"],
+ ["Mutta Davide", "Trecate", "3496646751"],
+ ["Palego Stefano", "Trecate", "3394292974"],
+ ["Berlanda Massimiliano", "Vanzaghello Ticino", "3497363759"],
+ ["Caiazza Armando", "Vanzaghello Ticino", "3398811180"],
+ ["Daddato Samuel", "Vanzaghello Ticino", "3464993783"],
+ ["Masucci Luca", "Vanzaghello Ticino", "3388668579"],
+ ["Scimeca Salvatore", "Vanzaghello Ticino", "3490828367"],
+ ["Sommella Enzo", "Vanzaghello Ticino", "3924051638"],
+ ["Benetti Daniele", "Vigevano Castello", "3280576802"],
+ ["Berta Massimiliano", "Vigevano Castello", "3472215380"],
+ ["Bianchi Ciro", "Vigevano Castello", "3392998600"],
+ ["Campisi Lemuel", "Vigevano Castello", "3406398853"],
+ ["Cancelli Giorgio", "Vigevano Castello", "3338820824"],
+ ["Girardi Giancarlo", "Vigevano Castello", "3490614705"],
+ ["Lusuardi Gianni", "Vigevano Castello", "3470816623"],
+ ["Mosca Riccardo", "Vigevano Castello", "3357275145"],
+ ["Spano Rocco", "Vigevano Castello", "3389750362"],
+ ["Baldassarre Armata", "Vigevano Parco", "3313483437"],
+ ["Correale Giovanni", "Vigevano Parco", "3920863950"],
+ ["Ferrari Emanuele", "Vigevano Parco", "3331378703"],
+ ["Ferrari Riccardo", "Vigevano Parco", "3478053573"],
+ ["Giorgianni Mario", "Vigevano Parco", "3481312271"],
+ ["Pantaleo Gianni", "Vigevano Parco", "3294921618"],
+ ["Reina Rosario", "Vigevano Parco", "3408156775"],
+ ["Tiziano Ivan", "Vigevano Parco", "3462177009"],
+ ["Toma Emanuel", "Vigevano Parco", "3494978083"],
+ ["Vitagliano Francesco", "Vigevano Parco", "3480113500"],
+ ["Allevi Fabio", "Vigevano Ticino", "3392094790"],
+ ["Barranco Antonello", "Vigevano Ticino", "3482928750"],
+ ["Bascietto Stefano", "Vigevano Ticino", "3276197260"],
+ ["Franceschetti Umberto", "Vigevano Ticino", "3202788289"],
+ ["Iavarone Salvatore", "Vigevano Ticino", "3395746038"],
+ ["Lacommare Giovanni", "Vigevano Ticino", "3773005966"],
+ ["Lapenna Antonio", "Vigevano Ticino", "3880555481"],
+ ["Manetto Francesco", "Vigevano Ticino", "3923539690"],
+ ["Mondello Marco", "Vigevano Ticino", "3357205443"],
+ ["Rivarollo Massimo", "Vigevano Ticino", "3200813693"],
+ ["Buzzoni Marco", "Vittuone", "3498148480"],
+ ["Cocciolo Eric", "Vittuone", "3201490783"],
+ ["Corradin Ruben", "Vittuone", "3464133745"],
+ ["Fagnani Pietro", "Vittuone", "3287570874"],
+ ["Gallo Alfredo", "Vittuone", "3382490543"],
+ ["Lorenzini Pedro", "Vittuone", "3483458340"],
+ ["Ruffa Domenico", "Vittuone", "3384226857"],
+ ["Taverna Romel", "Vittuone", "3397714938"]
+];
+
 function carica(){
   try{const s=localStorage.getItem(KEY);if(s)db=JSON.parse(s);}catch(e){}
   try{const rc=localStorage.getItem(KEY+'_rubricaCache');if(rc)rubricaContatti=JSON.parse(rc);}catch(e){}
@@ -269,6 +392,14 @@ function carica(){
     db.inviti.forEach(i=>{if(via.indexOf(i.ospitanteId)>=0)i.ospitanteId='';});
     if(!db.ospitanti.some(x=>/stippelli/i.test(x.nome||'')))db.ospitanti.push({id:uid(),nome:'Stippelli Davide',tel:'',email:'',storico:[]});
     localStorage.setItem(KEY+'_stippelli','1');
+    salva();
+  }
+  /* Dicembre 2026: carico l'elenco degli oratori in visita (una volta sola); quelli già inseriti a mano restano e non vengono doppiati */
+  if(!localStorage.getItem(KEY+'_oratori2027')){
+    const chiave=s=>(s||'').toLowerCase().replace(/[^a-z\u00e0-\u00fa ]/g,' ').split(/\s+/).filter(Boolean).sort().join(' ');
+    const presenti=new Set(db.oratori.map(o=>chiave(o.nome)));
+    ORATORI_2027.forEach(r=>{if(!presenti.has(chiave(r[0]))){db.oratori.push({id:uid(),nome:r[0],cong:r[1],orario:'',tel:r[2]});presenti.add(chiave(r[0]));}});
+    localStorage.setItem(KEY+'_oratori2027','1');
     salva();
   }
   if(!db._agg){db._agg=Date.now();localStorage.setItem(KEY,JSON.stringify(db));}
@@ -447,6 +578,7 @@ function addInvito(){
 function updInvito(id,campo,val){
   const inv=db.inviti.find(x=>x.id===id);if(!inv)return;
   inv[campo]=val;
+  if(campo==='data'&&val&&!inv.orario){const dd=new Date(val+'T00:00');if(dd.getDay()===0&&dd>=new Date(2027,0,3))inv.orario='10:00';}
   if(campo==='oratoreId'){const o=db.oratori.find(x=>x.id===val);if(o&&o.orario&&!inv.orario)inv.orario=o.orario;}
   salva();render();
 }
@@ -490,7 +622,7 @@ function render(){
     li.innerHTML=visibili.map(inv=>{
       const o=db.oratori.find(x=>x.id===inv.oratoreId);
       const h=db.ospitanti.find(x=>x.id===inv.ospitanteId);
-      const optOratori='<option value="">\u2014 scegli oratore \u2014</option>'+db.oratori.slice().sort((a,b)=>a.nome.localeCompare(b.nome)).map(x=>'<option value="'+x.id+'" '+(x.id===inv.oratoreId?'selected':'')+'>'+esc(x.nome)+'</option>').join('');
+      const optOratori='<option value="">\u2014 scegli oratore \u2014</option>'+db.oratori.slice().sort((a,b)=>a.nome.localeCompare(b.nome)).map(x=>'<option value="'+x.id+'" '+(x.id===inv.oratoreId?'selected':'')+'>'+esc(x.nome)+(x.cong?' \u00B7 '+esc(x.cong):'')+'</option>').join('');
       const optOsp='<option value="">\u2014 scegli ospitante \u2014</option>'+db.ospitanti.slice().sort((a,b)=>a.nome.localeCompare(b.nome)).map(x=>'<option value="'+x.id+'" '+(x.id===inv.ospitanteId?'selected':'')+'>'+esc(x.nome)+'</option>').join('');
       const orari=['9:30','10:00','10:30','11:00','15:00','16:00','17:00','18:00'];
       const optOrari='<option value="">\u2014 orario \u2014</option>'+orari.map(t=>'<option '+(t===inv.orario?'selected':'')+'>'+t+'</option>').join('')+(inv.orario&&!orari.includes(inv.orario)?'<option selected>'+esc(inv.orario)+'</option>':'');
