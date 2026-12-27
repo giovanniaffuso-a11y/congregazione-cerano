@@ -600,9 +600,6 @@ const INITIAL_FULL = [
   {name:'Barberi Alessandro', phone:'3927413670', phone2:'', email:'', address:'', cap:'28066', city:'GALLIATE', birthdate:'', role:'Proclamatore', baptized:'Sì', group:'Gruppo Marinoni', notes:'Audio/Video – assistente'},
   {name:'Barberi Rossana', phone:'3288539419', phone2:'', email:'', address:'', cap:'28066', city:'GALLIATE', birthdate:'', role:'Proclamatrice', baptized:'Sì', group:'Gruppo Marinoni', notes:''},
   {name:'Barberi Samuel', phone:'3464993783', phone2:'', email:'', address:'', cap:'28066', city:'GALLIATE', birthdate:'', role:'Proclamatore', baptized:'Sì', group:'Gruppo Marinoni', notes:'Territori – assistente'},
-  {name:'Bellan Celine', phone:'3494072241', phone2:'', email:'', address:'Via Strettura 4', cap:'28069', city:'TRECATE', birthdate:'', role:'Proclamatrice', baptized:'Sì', group:'Gruppo Bellan', notes:''},
-  {name:'Bellan Daniele', phone:'3478169498', phone2:'', email:'danielebellan@gmail.com', address:'Via Strettura 4', cap:'28069', city:'TRECATE', birthdate:'', role:'Anziano', baptized:'Sì', group:'Gruppo Bellan', notes:'CCA – Coordinatore Corpo degli Anziani | Coordinatore Comitato di Gestione'},
-  {name:'Bellan Gisella', phone:'3408061825', phone2:'', email:'', address:'Via Strettura 4', cap:'28069', city:'TRECATE', birthdate:'', role:'Proclamatrice', baptized:'Sì', group:'Gruppo Bellan', notes:''},
   {name:'Belvisi Anna', phone:'3911111092', phone2:'', email:'', address:'', cap:'28069', city:'TRECATE', birthdate:'', role:'Proclamatrice', baptized:'', group:'Gruppo Marinoni', notes:''},
   {name:'Blanco Anna', phone:'3334025972', phone2:'', email:'', address:'Via F.lli Bricco 7', cap:'28065', city:'CERANO', birthdate:'', role:'Proclamatrice', baptized:'', group:'Gruppo Bellan', notes:''},
   {name:'Bocchino Dario', phone:'3341350377', phone2:'', email:'', address:'', cap:'28066', city:'GALLIATE', birthdate:'', role:'Proclamatore', baptized:'Sì', group:'Gruppo Cazzolla', notes:'Contabilità – assistente'},
@@ -728,6 +725,12 @@ function loadData() {
     localStorage.setItem('rubrica_data_version', 'v11');
     localStorage.setItem('rubrica_mig_202611a', '1');
   }
+  if (localStorage.getItem('rubrica_mig_202612a') !== '1') {
+    togliBellanDic2026(data);
+    localStorage.setItem('rubrica_pro_v2', JSON.stringify(data));
+    localStorage.setItem('rubrica_data_version', 'v11');
+    localStorage.setItem('rubrica_mig_202612a', '1');
+  }
   const dark = localStorage.getItem('rubrica_dark') === '1';
   if (dark) applyDark(true);
   document.getElementById('printDate').textContent = new Date().toLocaleDateString('it-IT');
@@ -802,7 +805,14 @@ function applicaGruppiOtt2026(arr) {
 // Bellan Daniele (CCA) passa alla congregazione di Trecate; arriva Stippelli Davide da Galliate
 // come nuovo CCA. Il Gruppo Bellan diventa Gruppo Stippelli (stesse persone, assistente Affuso Giovanni).
 // Bellan Daniele, Celine e Gisella restano in rubrica come "Non assegnato" (non cancellati).
+// Dicembre 2026: la famiglia Bellan (Trecate) non è più in rubrica
+function togliBellanDic2026(arr) {
+  for (let i = arr.length - 1; i >= 0; i--) if (['Bellan Daniele','Bellan Gisella','Bellan Celine'].includes(arr[i].name)) arr.splice(i, 1);
+  return arr;
+}
+
 function cambioGruppiNov2026(arr) {
+  togliBellanDic2026(arr);
   // Solo rinomina del gruppo: NON tocca i dati che Giovanni modifica a mano
   arr.forEach(c => { if (c.group === 'Gruppo Bellan') c.group = 'Gruppo Stippelli'; });
   return arr;
