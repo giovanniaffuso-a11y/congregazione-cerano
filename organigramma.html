@@ -248,7 +248,7 @@
 // ═══════════════════════════════
 const DEF = {
   anziani:[
-    {id:1,name:"Bellan D.",    role:"Coordinatore Corpo degli Anziani, Coordinatore Comitato di Gestione"},
+    {id:1,name:"Stippelli D.",    role:"Coordinatore Corpo degli Anziani, Coordinatore Comitato di Gestione"},
     {id:2,name:"Cazzolla P.", role:"Sorvegliante Audio / Video / Microfonisti"},
     {id:3,name:"Recchia F.",  role:"Responsabile K.H.C.C."},
     {id:4,name:"Innocenti M.",role:"Sorvegliante Studio Torre di Guardia, Responsabile Pulizie, Responsabile G.V.P."},
@@ -416,6 +416,17 @@ function fixOtt2026(){
   saveData();
   return true;
 }
+// Dicembre 2026: Bellan D. passa a Trecate, al suo posto Stippelli D. (vale anche per i dati salvati e dal cloud)
+function fixBellan(){
+  if(!data||!data.anziani)return false;
+  const v='Bellan D.',n='Stippelli D.';
+  if(!JSON.stringify(data).includes('"'+v+'"'))return false;
+  const c=data.anziani.some(m=>m.name===n);
+  if(c)data.anziani=data.anziani.filter(m=>m.name!==v); else data.anziani.forEach(m=>{if(m.name===v)m.name=n;});
+  (data.reparti||[]).forEach(r=>['responsabile','assistente','collaboratori'].forEach(k=>{if(r[k])r[k]=[...new Set(r[k].map(x=>x===v?n:x))];}));
+  saveData();
+  return true;
+}
 function saveAndSync(){ saveData(); syncUp().catch(function(e){console.warn(e);}); }
 
 // ═══════════════════════════════
@@ -532,7 +543,7 @@ async function syncDown(){
     if(!res.ok)throw new Error('HTTP '+res.status);
     const json=await res.json();
     const rec=json.record;
-    if(rec.data){data=rec.data;if(fixOtt2026())localStorage.setItem('org_mig_202610','1');saveAndSync();render();}
+    if(rec.data){data=rec.data;if(fixOtt2026())localStorage.setItem('org_mig_202610','1');fixBellan();saveAndSync();render();}
     if(rec.hdr){hdr=rec.hdr;localStorage.setItem('org_header',JSON.stringify(hdr));loadHeader();}
     setSyncSt('✔ Dati caricati',true);toast('Sincronizzato dal cloud ✔');
   }catch(e){setSyncSt('❌ '+e.message,false);toast('Errore sync ❌',false);}
@@ -589,7 +600,7 @@ function importJSON(e){
     try{
       const p=JSON.parse(ev.target.result);
       if(!p.data)throw new Error('Formato non valido');
-      data=p.data; if(p.hdr){hdr=p.hdr;localStorage.setItem('org_header',JSON.stringify(hdr));loadHeader();}
+      data=p.data; fixBellan(); if(p.hdr){hdr=p.hdr;localStorage.setItem('org_header',JSON.stringify(hdr));loadHeader();}
       saveData();render();toast('File importato ✔');
     }catch(err){toast('Errore: '+err.message,false);}
   };
@@ -602,6 +613,7 @@ function importJSON(e){
 applyDark(localStorage.getItem('org_dark')==='true');
 loadHeader();
 fixOtt2026();
+fixBellan();
 render();
 
 // ═══ AUTO-SYNC ALL'AVVIO ═══
