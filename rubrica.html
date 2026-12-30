@@ -631,10 +631,8 @@ const INITIAL_FULL = [
   {name:'Condello Franco', phone:'3389340859', phone2:'', email:'', address:'Via P.Micca 3', cap:'28079', city:'VESPOLATE', birthdate:'', role:'Proclamatore', baptized:'', group:'Gruppo Innocenti', notes:''},
   {name:'Conte Bernardino', phone:'3476182535', phone2:'', email:'bernardino.conte@gmail.com', address:'Via Codino 22', cap:'28079', city:'VESPOLATE', birthdate:'', role:'Proclamatore', baptized:'Sì', group:'Gruppo Cazzolla', notes:''},
   {name:'Conte Emanuela', phone:'3494749642', phone2:'', email:'', address:'Via Codino 22', cap:'28079', city:'VESPOLATE', birthdate:'', role:'PioReg', baptized:'Sì', group:'Gruppo Cazzolla', notes:'Audio/Video'},
-  {name:'Coppola Anca', phone:'3886961632', phone2:'', email:'', address:'Cascina Mietta', cap:'28065', city:'CASCINA MIETTA', birthdate:'', role:'Proclamatrice', baptized:'Sì', group:'Gruppo Bellan', notes:''},
   {name:'Coppola Filippo', phone:'3738852199', phone2:'', email:'', address:'Via Sozzago 12', cap:'28069', city:'TRECATE', birthdate:'', role:'Proclamatore', baptized:'Sì', group:'Gruppo Innocenti', notes:''},
   {name:'Coppola Luisa', phone:'3475439341', phone2:'', email:'', address:'Via Sozzago 12', cap:'28069', city:'TRECATE', birthdate:'', role:'Proclamatrice', baptized:'Sì', group:'Gruppo Innocenti', notes:''},
-  {name:'Coppola Stefano', phone:'3896410426', phone2:'', email:'', address:'Cascina Mietta', cap:'28065', city:'CASCINA MIETTA', birthdate:'', role:'Proclamatore', baptized:'Sì', group:'Gruppo Bellan', notes:''},
   {name:'D\'Amore Antonietta', phone:'3880916503', phone2:'', email:'', address:'Via Cavour 34', cap:'28065', city:'CERANO', birthdate:'', role:'Proclamatrice', baptized:'Sì', group:'Gruppo Bellan', notes:''},
   {name:'D\'Amore Mario', phone:'3426808573', phone2:'', email:'', address:'', cap:'28065', city:'CERANO', birthdate:'', role:'Proclamatore', baptized:'Sì', group:'Gruppo Cazzolla', notes:''},
   {name:'Danieli Egidio', phone:'3484755895', phone2:'', email:'', address:'Via Ramati 8', cap:'28065', city:'CERANO', birthdate:'', role:'Proclamatore', baptized:'Sì', group:'Gruppo Orrico', notes:''},
@@ -731,6 +729,12 @@ function loadData() {
     localStorage.setItem('rubrica_data_version', 'v11');
     localStorage.setItem('rubrica_mig_202612a', '1');
   }
+  if (localStorage.getItem('rubrica_mig_202612b') !== '1') {
+    togliCoppolaDic2026(data);
+    localStorage.setItem('rubrica_pro_v2', JSON.stringify(data));
+    localStorage.setItem('rubrica_data_version', 'v11');
+    localStorage.setItem('rubrica_mig_202612b', '1');
+  }
   const dark = localStorage.getItem('rubrica_dark') === '1';
   if (dark) applyDark(true);
   document.getElementById('printDate').textContent = new Date().toLocaleDateString('it-IT');
@@ -811,8 +815,15 @@ function togliBellanDic2026(arr) {
   return arr;
 }
 
+// Dicembre 2026: Coppola Anca e Coppola Stefano si trasferiscono (Filippo e Luisa restano)
+function togliCoppolaDic2026(arr) {
+  for (let i = arr.length - 1; i >= 0; i--) if (['Coppola Anca','Coppola Stefano'].includes(arr[i].name)) arr.splice(i, 1);
+  return arr;
+}
+
 function cambioGruppiNov2026(arr) {
   togliBellanDic2026(arr);
+  togliCoppolaDic2026(arr);
   // Solo rinomina del gruppo: NON tocca i dati che Giovanni modifica a mano
   arr.forEach(c => { if (c.group === 'Gruppo Bellan') c.group = 'Gruppo Stippelli'; });
   return arr;
@@ -1369,7 +1380,7 @@ function importJSON(e) {
       const d = JSON.parse(ev.target.result);
       if (!Array.isArray(d)) throw 0;
       if (confirm(`Importare ${d.length} contatti? I dati attuali verranno sostituiti.`)) {
-        data = d.map(c=>migrate(c)); saveAll(); render(); toast('✅ Rubrica ripristinata!');
+        data = togliCoppolaDic2026(d.map(c=>migrate(c))); saveAll(); render(); toast('✅ Rubrica ripristinata!');
       }
     } catch { toast('❌ File non valido'); }
     e.target.value = '';

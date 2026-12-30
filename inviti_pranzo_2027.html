@@ -219,7 +219,7 @@ var GRUPPI=[
  {g:"Innocenti",m:["Innocenti Mario","Aula Vincenzo","Aula Gabriel","Aula Salvina","Bruni Daniela","Calienni Pasquale","Catalano Rita","Catalano Rosario","Cavallo Immacolata","Cavallo Saverio","Condello Franco","Coppola Filippo","Coppola Luisa","De Luca Valentina","Guarnieri Franco","Innocenti Rossana","Maffini Anna","Manago' Michela"]},
  {g:"Orrico",m:["Orrico Giuseppe","Bocchino Dario","Bocchino Lidia","Boscaino Claudia","Bruno Alessandro","Circosta Vincenzo","Circosta Rocchina","Cazzolla Giovanni","Cazzaro Francesco","Danieli Egidio","Danieli Filomena","De Chiara Davide","De Chiara Federico","De Chiara Ripalta","Del Grosso Alessandro","Khvashchevka Isora Lyudmyla","Mutascio Carmela","Orrico Nadia","Palano Gianfranco","Perez Fiorenza"]},
  {g:"Marinoni",m:["Marinoni Daniele","Recchia Franco","Barberi Alessandro","Barberi Samuele","Barberi Rossana","Bondi Maria","Colombo Cristina","Colombo Marco","De Luca Daniela","Giacalone Lidia","Giacalone Salvatore","Gozzi Aurora","Marinoni Valentina","Miraglia Emilio","Murgia Silvia","Peluso Anna","Perla Alan","Perla Anna","Presta Luigina","Recchia Carmela","Ubezio Giovanna","Vetri Adima"]},
- {g:"Stippelli",m:["Stippelli Davide","Affuso Giovanni","Affuso Teresa","Stippelli (moglie)","Belvisi Anna","Blanco Anna","Braghin Christian","Braghin Elisa","Braghin Paolo","Bruno Gerardina","Bruno Giuseppe","Cattaneo Liliana","Celin Elisabetta","Coppola Anca","Coppola Stefano","D'Amore Antonia","Ferraresi Cristina","Petrillo Cristina","Petrillo Emma","Petrillo Tommaso","Scruzzi Natalino","Scruzzi Consuelo"]},
+ {g:"Stippelli",m:["Stippelli Davide","Affuso Giovanni","Affuso Teresa","Stippelli (moglie)","Belvisi Anna","Blanco Anna","Braghin Christian","Braghin Elisa","Braghin Paolo","Bruno Gerardina","Bruno Giuseppe","Cattaneo Liliana","Celin Elisabetta","D'Amore Antonia","Ferraresi Cristina","Petrillo Cristina","Petrillo Emma","Petrillo Tommaso","Scruzzi Natalino","Scruzzi Consuelo"]},
  {g:"Cazzolla",m:["Cazzolla Pablo","Mazzotta Michele","Aula Leonard","Aula Vanessa","Bonanno Concetta","Buglione Angela","Buglione Giuseppe","Cazzolla Ilenia","Concas Antonella","Concas Antonio","Conte Bernardino","Conte Emanuela","D'amore Mario","Lombardo Giuseppina","Luisi Domenico","Luisi Filippo","Luisi Giuseppina","Luisi Marika","Mazzotta Giuseppina","Meduri Antonio","Meduri Cecilia","Sofia Martina"]}
 ];
 
@@ -412,6 +412,15 @@ function carica(){
     if(!db.ospitanti.some(x=>/stippelli/i.test(x.nome||'')))db.ospitanti.push({id:uid(),nome:'Stippelli Davide',tel:'',email:'',storico:[]});
     localStorage.setItem(KEY+'_stippelli','1');
     salva();
+  }
+  /* Dicembre 2026: i Coppola Anca e Stefano si trasferiscono */
+  {
+    const no=n=>/coppola\s+(anca|stefano)/i.test(n||'');
+    const via=db.ospitanti.filter(x=>no(x.nome)).map(x=>x.id);
+    const prima=rubricaContatti.length;
+    rubricaContatti=rubricaContatti.filter(c=>!no(c.name));
+    if(prima!==rubricaContatti.length)localStorage.setItem(KEY+'_rubricaCache',JSON.stringify(rubricaContatti));
+    if(via.length){db.ospitanti=db.ospitanti.filter(x=>via.indexOf(x.id)<0);db.inviti.forEach(i=>{if(via.indexOf(i.ospitanteId)>=0)i.ospitanteId='';});salva();}
   }
   /* Elenco oratori in visita: si carica da solo la prima volta e ogni volta che l'elenco risulta vuoto */
   if(!localStorage.getItem(KEY+'_oratori2027')||db.oratori.length===0){
